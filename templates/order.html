@@ -1,0 +1,4 @@
+{% extends 'base.html' %}{% block content %}
+<div class="page-head"><h1>{{ title }}</h1><p><span class="status">{{ item.status }}</span> · Учебная заявка, оплата не взимается.</p></div>
+<div class="kit-layout"><div class="list">{% for p in lines %}<article><h2>{{ p.name }}</h2><p>{{ p.qty }} шт. · {{ p.price|rub }} за шт.</p></article>{% endfor %}</div>
+<aside class="panel summary"><h2>Итого</h2><p>Вес <strong>{{ weight|kg }}</strong></p><p>Стоимость <strong>{{ total|rub }}</strong></p><a href="{{ url_for('account') }}">В личный кабинет</a></aside></div>{% endblock %}

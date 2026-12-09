@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% block content %}
+<p class="breadcrumb"><a href="{{ url_for('catalog') }}">Каталог</a> / <a href="{{ url_for('catalog',category=product.category) }}">{{ product.category_name }}</a></p>
+<div class="detail"><img src="{{ url_for('static',filename='photos/' ~ product.photo) }}" width="400" height="320" alt="{{ product.name }}"><div>
+<h1>{{ product.name }}</h1><p>{{ product.description }}</p><dl><dt>Вес</dt><dd>{{ product.grams|kg }}</dd><dt>Характеристики</dt><dd>{{ product.spec }}</dd><dt>Наличие</dt><dd>{% if product.stock %}В наличии: {{ product.stock }} шт.{% else %}Нет в наличии{% endif %}</dd></dl>
+<p class="price">{{ product.price|rub }}</p>
+<form action="{{ url_for('kit') }}" method="post"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="action" value="add"><input type="hidden" name="id" value="{{ product.id }}"><input type="hidden" name="qty" value="1"><button class="button" {% if not product.stock %}disabled{% endif %}>В комплект</button></form></div></div>{% endblock %}

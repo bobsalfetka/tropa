@@ -1,0 +1,6 @@
+{% macro cards(products) %}
+<div class="gear-grid row g-3">
+{% for p in products %}<article class="col-12 col-sm-6 col-lg-3"><a class="gear-card" href="{{ url_for('gear',item_id=p.id) }}">
+<img src="{{ url_for('static',filename='photos/' ~ p.photo) }}" width="400" height="320" alt="{{ p.name }}" loading="lazy">
+<div><small>{{ p.category_name }}</small><h3>{{ p.name }}</h3><span>{{ p.grams|kg }}</span><strong>{{ p.price|rub }}</strong>{% if not p.stock %}<small class="out">Нет в наличии</small>{% endif %}</div></a></article>{% endfor %}
+</div>{% endmacro %}

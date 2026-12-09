@@ -1,0 +1,7 @@
+{% extends 'base.html' %}{% block content %}
+<div class="page-head"><h1>{{ title }}</h1></div><form class="panel narrow" method="post"><input type="hidden" name="csrf" value="{{ csrf }}">
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+{% if mode=='register' %}<label>Имя<input name="name" required minlength="2" maxlength="80" autocomplete="name" value="{{ request.form.get('name','') }}"></label>{% endif %}
+<label>Почта<input type="email" name="email" required maxlength="120" autocomplete="email" value="{{ request.form.get('email','') }}"></label>
+<label>Пароль<input type="password" name="password" required maxlength="128" {% if mode=='register' %}minlength="8" autocomplete="new-password"{% else %}autocomplete="current-password"{% endif %}></label>
+<div class="actions"><button class="button">{{ 'Войти' if mode=='login' else 'Создать аккаунт' }}</button><a href="{{ url_for('auth',mode='register' if mode=='login' else 'login',next=destination) }}">{{ 'Регистрация' if mode=='login' else 'Есть аккаунт' }}</a></div></form>{% endblock %}

@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8"><title>Тропник — макеты</title>
+<style>body{font:16px Arial;background:#eee5d6;color:#203341}section{margin:24px 0;background:#faf7f1;padding:24px;box-sizing:border-box}.grid,.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}article,aside{background:white;border:1px dashed #a9472a;padding:20px}button{background:#a9472a;color:white;padding:12px;border:0}button:focus-visible{outline:3px solid #203341}button:disabled{opacity:.55}.mobile{width:390px}.mobile .grid,.mobile .cards{grid-template-columns:1fr}</style>
+<h1>Тропник · редактируемые схемы экранов</h1><p>Пунктир — направляющие блоков. Редактируйте разметку и стили этого файла.</p>
+<main id="mockups"></main><script>
+const screens=[
+['Главная','Соберите снаряжение под свой маршрут','Фото: раскладка снаряжения','Подобрать комплект','Поход выходного дня · многодневный маршрут · кемпинг'],
+['Каталог','Снаряжение','Фото, категория, название, вес, цена','Применить','Поиск · категория · цена · наличие · сортировка'],
+['Подбор','Соберите комплект','Рекомендации и пояснения','Далее','Тип поездки → сезон и группа → бюджет'],
+['Комплект','Мой комплект','Вес и стоимость','Отправить учебную заявку','Список товаров, количество и удаление'],
+['Кабинет','Мои заявки','Состав и статус заявки','Сохранить имя','Профиль и история'],
+['Администрирование','Управление каталогом','Заявки и обращения','Добавить товар','Форма товара и список позиций']
+];
+for(const width of [1440,390]) for(const [name,title,side,button,lower] of screens){
+const box=document.createElement('section');box.style.width=width+'px';if(width===390)box.className='mobile';
+box.innerHTML='<header>⌁ Тропник　 Каталог　 Подбор　 Советы　 Комплект</header><p>'+width+' px · '+name+'</p><div class="grid"><article><h2>'+title+'</h2><button>'+button+'</button></article><aside>'+side+'</aside></div><p>'+lower+'</p>';mockups.append(box);
+}
+</script>

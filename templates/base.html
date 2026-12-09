@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }} · Тропник</title><meta name="description" content="{{ description|default(title ~ ' — учебный каталог туристического снаряжения Тропник.') }}">
+<link rel="icon" href="{{ url_for('static',filename='mark.svg') }}"><link rel="stylesheet" href="{{ url_for('static',filename='bootstrap.min.css') }}"><link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}"><script defer src="{{ url_for('static',filename='site.js') }}"></script></head><body>
+<a class="skip" href="#content">К содержанию</a>
+<header class="site-header"><div class="wrap bar">
+<a class="brand" href="{{ url_for('home') }}"><img src="{{ url_for('static',filename='mark.svg') }}" width="36" height="36" alt="">Тропник</a>
+<button class="nav-toggle button secondary" type="button" aria-expanded="false" aria-controls="navigation">Меню</button>
+<nav id="navigation" aria-label="Основная навигация">
+<a href="{{ url_for('catalog') }}">Каталог</a><a href="{{ url_for('planner') }}">Подбор комплекта</a><a href="{{ url_for('advice') }}">Советы</a>
+<a class="kit-link" href="{{ url_for('kit') }}">Комплект{% if kit_count %} <span>{{ kit_count }}</span>{% endif %}</a>
+{% if g.user %}<a href="{{ url_for('account') }}">Кабинет</a>{% if g.user.admin %}<a href="{{ url_for('admin') }}">Администрирование</a>{% endif %}{% else %}<a href="{{ url_for('auth',mode='login') }}">Войти</a>{% endif %}
+</nav></div></header>
+<main id="content" class="wrap">
+{% for message in get_flashed_messages() %}<p class="notice" role="status">{{ message }}</p>{% endfor %}
+{% block content %}{% endblock %}
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <a class="brand" href="{{ url_for('home') }}"><img src="{{ url_for('static',filename='mark.svg') }}" width="32" height="32" alt="">Тропник</a>
+      <p>Снаряжение для походов и кемпинга.</p>
+    </div>
+    <nav aria-label="Навигация в подвале">
+      <h2>Покупателям</h2>
+      <a href="{{ url_for('catalog') }}">Каталог</a>
+      <a href="{{ url_for('planner') }}">Подбор комплекта</a>
+      <a href="{{ url_for('kit') }}">Мой комплект</a>
+      <a href="{{ url_for('advice') }}">Советы по снаряжению</a>
+    </nav>
+    <div class="footer-contact">
+      <h2>Контакты</h2>
+      <address>г. Вологда, ул. Ленина, 1</address>
+      <a href="{{ url_for('contact') }}">Обратная связь</a>
+    </div>
+  </div>
+</footer>
+</body></html>

@@ -1,0 +1,11 @@
+{% extends 'base.html' %}{% block content %}
+<div class="page-head"><p><a href="{{ url_for('admin') }}">Администрирование</a></p><h1>{{ title }}</h1></div><form method="post" class="panel edit"><input type="hidden" name="csrf" value="{{ csrf }}">
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+<label>Название<input name="name" value="{{ fields.get('name','') }}" minlength="2" maxlength="100" required></label>
+<label>Категория<select name="category">{% for c in categories %}<option value="{{ c.id }}" {% if fields.get('category',0)|int==c.id %}selected{% endif %}>{{ c.name }}</option>{% endfor %}</select></label>
+<label>Описание<textarea name="description" required maxlength="1500">{{ fields.get('description','') }}</textarea></label>
+<label>Характеристики<input name="spec" value="{{ fields.get('spec','') }}" maxlength="180" required></label>
+<div class="filters">{% for key,label,lo,hi in [('price','Цена, ₽',1,1000000),('grams','Вес, г',1,100000),('stock','В наличии, шт.',0,999),('capacity','Вместимость, мест',1,12)] %}<label>{{ label }}<input type="number" name="{{ key }}" value="{{ fields.get(key,lo) }}" min="{{ lo }}" max="{{ hi }}" required></label>{% endfor %}</div>
+<label>Сезон<select name="season">{% for label in seasons %}<option value="{{ loop.index0 }}" {% if fields.get('season',0)|int==loop.index0 %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></label>
+<label>Фото<select name="photo"><option value="">Первое фото категории</option>{% for c in categories %}<optgroup label="{{ c.name }}">{% for n in range(1,5) %}{% set photo=c.id ~ '-' ~ n ~ '.webp' %}<option value="{{ photo }}" {% if fields.get('photo')==photo %}selected{% endif %}>Вариант {{ n }}</option>{% endfor %}</optgroup>{% endfor %}</select></label>
+<label class="check"><input type="checkbox" name="archived" value="1" {% if fields.get('archived',0)|int %}checked{% endif %}> Снять с витрины</label><button class="button">Сохранить товар</button></form>{% endblock %}

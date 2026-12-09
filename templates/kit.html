@@ -1,0 +1,11 @@
+{% extends 'base.html' %}{% block content %}
+<div class="page-head"><h1>{{ title }}</h1><p>Проверьте количество, общий вес и стоимость перед оформлением.</p></div>
+{% if warning %}<p class="notice error" role="alert">{{ warning }}</p>{% endif %}
+{% if removed %}<form method="post" class="notice"><input type="hidden" name="csrf" value="{{ csrf }}"><p>Некоторые позиции сняты с витрины.</p><button class="button secondary" name="action" value="clear_archived">Убрать архивные позиции</button></form>{% endif %}
+{% if lines %}<div class="kit-layout" data-kit><div class="list">
+{% for p,qty in lines %}<article data-item data-price="{{ p.price }}" data-grams="{{ p.grams }}">
+<div><a href="{{ url_for('gear',item_id=p.id) }}">{{ p.name }}</a><p>{{ p.price|rub }} · {{ p.grams|kg }} за шт.</p>{% if qty>p.stock %}<p class="error">Доступно {{ p.stock }} шт. Измените количество или уберите позицию.</p>{% endif %}</div>
+<form class="actions" method="post"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="id" value="{{ p.id }}"><label>Количество<input name="qty" type="number" min="1" max="{{ [99,p.stock]|min if p.stock else 1 }}" value="{{ qty }}"></label><button class="button secondary" name="action" value="update" {% if not p.stock %}disabled{% endif %}>Сохранить</button><button class="link-button" name="action" value="remove" formnovalidate>Убрать</button></form></article>{% endfor %}</div>
+<aside class="panel summary"><h2>Итого</h2><p>Вес <strong data-weight>{{ weight|kg }}</strong></p><p>Стоимость <strong data-total>{{ total|rub }}</strong></p><p hidden data-unsaved>Сохраните изменённое количество.</p>
+{% if g.user %}<form method="post"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="token" value="{{ token }}"><button class="button" name="action" value="submit" {% if blocked %}disabled{% endif %} data-submit>Отправить учебную заявку</button></form>{% else %}<a class="button" href="{{ url_for('auth',mode='login',next='/kit') }}">Войти для оформления</a>{% endif %}
+</aside></div>{% else %}<div class="panel"><p>Комплект пока пуст.</p><a class="button" href="{{ url_for('planner') }}">Подобрать снаряжение</a></div>{% endif %}{% endblock %}

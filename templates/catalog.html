@@ -1,0 +1,12 @@
+{% extends 'base.html' %}{% from 'cards.html' import cards %}{% block content %}
+<div class="page-head"><h1>{{ title }}</h1><p>Найдите снаряжение по названию или отберите позиции под свой бюджет.</p></div>
+<form class="panel filters" method="get">
+<label>Поиск <input name="q" value="{{ q }}" placeholder="Например, Лес" maxlength="100"></label>
+<label>Категория <select name="category"><option value="">Все категории</option>{% for c in categories %}<option value="{{ c.id }}" {% if category==c.id %}selected{% endif %}>{{ c.name }}</option>{% endfor %}</select></label>
+<label>Цена до, ₽ <input name="price" type="number" min="0" max="1000000" value="{{ max_price if max_price is not none else '' }}"></label>
+<label>Сортировка <select name="sort"><option value="">По умолчанию</option><option value="price" {% if sort=='price' %}selected{% endif %}>Сначала дешевле</option><option value="grams" {% if sort=='grams' %}selected{% endif %}>Сначала легче</option></select></label>
+<label class="check"><input type="checkbox" name="available" value="1" {% if available %}checked{% endif %}> Только в наличии</label>
+<div class="actions"><button class="button">Применить</button><a href="{{ url_for('catalog') }}">Сбросить</a></div>
+</form>
+<p class="found">Найдено: {{ products|length }}</p>
+{% if products %}{{ cards(products) }}{% else %}<p class="panel">Ничего не найдено. Измените запрос или сбросьте фильтры.</p>{% endif %}{% endblock %}

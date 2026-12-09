@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" viewBox="0 0 900 300">
+<rect width="900" height="300" fill="#faf7f1"/><g fill="#203341" font-family="Georgia" font-size="24"><text x="35" y="52">Эскизы логотипа «Тропник»</text><text x="60" y="252">Линия маршрута</text><text x="332" y="252">Маршрут и точка</text><text x="610" y="252">Итоговый знак</text></g>
+<g fill="none" stroke="#203341" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"><path d="M75 199 130 127 158 151 211 100"/><path d="M345 199 400 127 428 151 481 100"/><circle cx="488" cy="93" r="13"/></g>
+<rect x="627" y="85" width="126" height="126" rx="33" fill="#a9472a"/><path d="m654 175 24-29 16 11 23-37" fill="none" stroke="#fff9ef" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="719" cy="116" r="9" fill="#fff9ef"/>
+</svg>

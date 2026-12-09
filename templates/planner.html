@@ -1,0 +1,14 @@
+{% extends 'base.html' %}{% block content %}
+<div class="page-head"><h1>{{ title }}</h1><p>Задайте условия поездки. Подборщик предложит снаряжение из учебного каталога.</p></div>
+{% if error %}<p class="notice error" role="alert">{{ error }}</p>{% endif %}
+<form method="post" class="panel wizard" data-wizard>
+<input type="hidden" name="csrf" value="{{ csrf }}"><p class="step-count" aria-live="polite"></p>
+<fieldset><legend>Тип и длительность поездки</legend><label>Тип поездки<select name="trip" required>{% for id,name in trips.items() %}<option value="{{ id }}" {% if values.get('trip')==id %}selected{% endif %}>{{ name }}</option>{% endfor %}</select></label><label>Длительность, дней<input type="number" required name="days" min="1" max="30" value="{{ values.get('days',2) }}"></label></fieldset>
+<fieldset><legend>Сезон и участники</legend><label>Сезон<select name="season" required>{% for season in seasons %}<option value="{{ loop.index0 }}" {% if values.get('season','0')==loop.index0|string %}selected{% endif %}>{{ season }}</option>{% endfor %}</select></label><label>Количество участников<input type="number" required name="group" min="1" max="8" value="{{ values.get('group',2) }}"></label></fieldset>
+<fieldset><legend>Бюджет на всю группу</legend><label>Бюджет, ₽<input type="number" required name="budget" min="1" max="500000" value="{{ values.get('budget',50000) }}"></label></fieldset>
+<div class="actions"><button type="button" class="button secondary" data-back hidden>Назад</button><button type="button" class="button" data-next hidden>Далее</button><button class="button" data-result>Показать комплект</button></div></form>
+{% if lines or missing %}<section class="section" id="recommendations"><h2>Рекомендации</h2><p>Учебная рекомендация. Сверьте комплект с условиями маршрута перед поездкой.</p>
+{% if missing %}<div class="notice"><strong>Комплект неполный</strong><ul>{% for item in missing %}<li>{{ item }}</li>{% endfor %}</ul><p>Измените параметры или бюджет и повторите подбор.</p></div>{% endif %}
+{% if lines %}<div class="list">{% for p,qty,reason in lines %}<article><a href="{{ url_for('gear',item_id=p.id) }}">{{ p.name }}</a><p>{{ reason }}</p><strong>{{ qty }} шт. · {{ (p.price*qty)|rub }}</strong></article>{% endfor %}</div>
+<form method="post" class="section-mini"><input type="hidden" name="csrf" value="{{ csrf }}">{% for key in ['trip','days','season','group','budget'] %}<input type="hidden" name="{{ key }}" value="{{ values.get(key) }}">{% endfor %}<button class="button" name="action" value="apply">Добавить в мой комплект</button></form>{% endif %}
+</section>{% endif %}{% endblock %}
